@@ -1,117 +1,161 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { Home, Scissors, Wrench, Lightbulb, Eye } from "lucide-react";
+import { motion as Motion } from "framer-motion";
+import { ArrowRight, Home, Lightbulb, Scissors, Wrench } from "lucide-react";
+import { useAparicion } from "../lib/motion";
 
-/* const servicios = [
-  { icon: <Scissors size={40} />, titulo: "Confección a medida" },
-  { icon: <Wrench size={40} />, titulo: "Instalación profesional" },
-  { icon: <Home size={40} />, titulo: "Asesoramiento personalizado" },
-  { icon: <Lightbulb size={40} />, titulo: "Diseños personalizados" },
-]; */
-
-const serviciosConImagen = [
+const FAMILIAS = [
   {
-    img: "/fotos/5.jpg",
+    numero: "01",
     titulo: "Cortinas",
-    descripcion: "Ambientes modernos",
-    tipos: ["Roller", "Eclipce", "Venecianas", "Bandas Verticales"],
-     destino: "proyectos"
+    texto:
+      "Sistemas roller, venecianas, bandas verticales y paneles orientales, además de cortinados de confección con riel europeo o barrales de hierro.",
+    imagen: {
+      src: "/img/cortinas-bandas-verticales.jpg",
+      alt: "Cortina de bandas verticales en un comedor con mesa de vidrio",
+      w: 757,
+      h: 538,
+    },
+    tipos: [
+      "Roller",
+      "Eclipse",
+      "Venecianas",
+      "Bandas verticales",
+      "Cortinados de confección · riel europeo o barrales de hierro",
+      "Paneles orientales",
+    ],
+    destino: { id: "cortinas", texto: "Ver proyectos de cortinas" },
   },
   {
-    img: "/fotos/10.jpg",
+    numero: "02",
     titulo: "Toldos",
-    descripcion: "Protección solar con estilo",
-    tipos: ["Brazo invisible", "Punto recto", "Dos Aguas", "Vertical"],
-    destino: "proyectostoldos"
+    texto:
+      "Toldos de brazo invisible, punto recto, dos aguas y verticales, con lona cristal, cobertura o microperforada.",
+    imagen: {
+      src: "/img/toldos-punto-recto.jpg",
+      alt: "Toldo punto recto color blanco en la galería de una casa",
+      w: 714,
+      h: 715,
+    },
+    tipos: [
+      "Brazo invisible",
+      "Punto recto",
+      "Dos aguas",
+      "Vertical · lona cristal, cobertura o microperforada",
+    ],
+    destino: { id: "toldos", texto: "Ver proyectos de toldos" },
   },
-  
+];
+
+const DETALLES = [
+  { icono: Scissors, titulo: "Confección a medida" },
+  { icono: Wrench, titulo: "Instalación profesional" },
+  { icono: Home, titulo: "Asesoramiento personalizado" },
+  { icono: Lightbulb, titulo: "Diseños personalizados" },
 ];
 
 const Servicios = () => {
+  const aparicion = useAparicion();
+
   return (
-    <section id="servicios" className="py-20">
-      <div className="max-w-6xl mx-auto px-4">
-        <h2 className="text-4xl font-bold text-center mb-12 text-gray-800">
-           Productos y Servicios
-        </h2>
+    <section
+      id="servicios"
+      aria-labelledby="servicios-titulo"
+      className="bg-cream py-24 md:py-32"
+    >
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <Motion.header {...aparicion} className="max-w-2xl">
+          <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-taupe">
+            Productos y servicios
+          </p>
+          <h2
+            id="servicios-titulo"
+            className="mt-4 font-display text-4xl font-light leading-tight tracking-tight text-ink md:text-5xl"
+          >
+            Cortinas y toldos, dos familias de productos
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-taupe md:text-lg">
+            Trabajamos con sistemas pensados para cada ambiente, siempre con
+            asesoramiento, confección a medida e instalación profesional.
+          </p>
+        </Motion.header>
 
-        {/* Servicios con imágenes */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-          {serviciosConImagen.map((servicio, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="relative group rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300"
+        <div className="mt-16 space-y-20 md:mt-20 md:space-y-28">
+          {FAMILIAS.map((familia, indice) => (
+            <Motion.article
+              key={familia.titulo}
+              {...aparicion}
+              className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12"
             >
-              <img
-                loading="lazy"
-                src={servicio.img}
-                alt={`Imagen de ${servicio.titulo}`}
-                className="w-full h-[300px] md:h-[400px] object-cover transform transition-transform duration-500 group-hover:scale-110"
-              />
-
-              {/* Título encima */}
-              <div className="absolute top-0 left-0 right-0 bg-gradient-to-b from-black/70 to-transparent p-4 rounded-t-2xl">
-                <h4 className="font-semibold text-2xl text-white text-center drop-shadow-lg">
-                  {servicio.titulo}
-                </h4>
+              <div
+                className={`lg:col-span-7 ${
+                  indice % 2 === 1 ? "lg:order-2" : ""
+                }`}
+              >
+                <figure className="overflow-hidden rounded-3xl bg-linen">
+                  <img
+                    src={familia.imagen.src}
+                    width={familia.imagen.w}
+                    height={familia.imagen.h}
+                    alt={familia.imagen.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[4/3] h-auto w-full object-cover"
+                  />
+                </figure>
               </div>
 
-              {/* Botón e ícono en hover */}
-              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center px-6 text-center space-y-4 z-10">
-                <Eye className="text-white animate-pulse" size={40} />
-                <p className="text-white text-sm">{servicio.descripcion}</p>
-                <button
-                  onClick={() =>
-                     document.getElementById(servicio.destino)?.scrollIntoView({ behavior: "smooth" })
-                  }
-                  className="bg-white text-gray-800 font-medium px-5 py-2 rounded-full hover:bg-blue-600 hover:text-white transition-colors duration-300 shadow cursor-pointer"
-                >
-                  Ver más
-                </button>
-              </div>
+              <div className="lg:col-span-5">
+                <p className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.28em] text-taupe">
+                  <span aria-hidden="true">{familia.numero}</span>
+                  <span className="h-px w-6 bg-taupe/50" aria-hidden="true" />
+                </p>
+                <h3 className="mt-4 font-display text-3xl font-light tracking-tight text-ink md:text-4xl">
+                  {familia.titulo}
+                </h3>
+                <p className="mt-4 text-base leading-relaxed text-taupe">
+                  {familia.texto}
+                </p>
 
-              {/* Tipos visibles SIEMPRE */}
-              {/* <div className="absolute bottom-0 left-0 right-0 bg-black/10 backdrop-blur-md rounded-b-2xl p-3 shadow-lg z-20">
-                <p className="text-m font-semibold text-white mb-2 text-center">Modelos más comercializados</p>
-                <ul className="grid grid-cols-2 gap-2 text-s text-white text-center">
-                  {servicio.tipos.map((tipo, i) => (
-                    <li key={i} className="bg-black/30 px-2 py-1 rounded-md">
+                <ul className="mt-7 divide-y divide-sand/70 border-y border-sand/70 text-sm text-ink">
+                  {familia.tipos.map((tipo) => (
+                    <li key={tipo} className="py-2.5">
                       {tipo}
                     </li>
                   ))}
                 </ul>
-              </div> */}
-            </motion.div>
+
+                <a
+                  href={`#${familia.destino.id}`}
+                  className="group mt-8 inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors duration-300 hover:text-brand-deep"
+                >
+                  {familia.destino.texto}
+                  <ArrowRight
+                    size={16}
+                    aria-hidden="true"
+                    className="transition-transform duration-300 group-hover:translate-x-1"
+                  />
+                </a>
+              </div>
+            </Motion.article>
           ))}
         </div>
 
-        {/* Servicios con íconos */}
-        {/* <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {servicios.map((servicio, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="group backdrop-blur-md bg-gradient-to-br from-blue-200/20 via-white/30 to-blue-400/80 border border-white/30 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 text-center"
+        <Motion.ul
+          {...aparicion}
+          className="mt-20 grid gap-6 border-t border-sand/70 pt-10 sm:grid-cols-2 lg:grid-cols-4"
+        >
+          {DETALLES.map((detalle) => (
+            <li
+              key={detalle.titulo}
+              className="flex items-center gap-3 text-sm text-ink"
             >
-              <div className="flex justify-center mb-4">
-                <div className="bg-white/40 p-4 rounded-full backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
-                  <div className="text-blue-500">{servicio.icon}</div>
-                </div>
-              </div>
-              <h4 className="font-semibold text-lg text-gray-600 drop-shadow-sm group-hover:text-white transition-colors duration-300">
-                {servicio.titulo}
-              </h4>
-            </motion.div>
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-linen text-brand-deep">
+                <detalle.icono size={18} aria-hidden="true" />
+              </span>
+              {detalle.titulo}
+            </li>
           ))}
-        </div>*/}
-      </div> 
+        </Motion.ul>
+      </div>
     </section>
   );
 };

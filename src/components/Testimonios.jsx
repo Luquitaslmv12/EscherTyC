@@ -1,94 +1,101 @@
-import React from "react";
-import { motion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import { FaStar } from "react-icons/fa";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Pagination, Navigation } from "swiper/modules";
+import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import "swiper/css";
-import "swiper/css/pagination";
 import "swiper/css/navigation";
+import "swiper/css/pagination";
 
-const testimonios = [
+const TESTIMONIOS = [
   {
     nombre: "M Viollaz.",
-    texto:
-      "Excelente atención, variedad de productos de calidad a buen precio.",
-    foto: "/fotos/maria.jpg",
+    texto: "Excelente atención, variedad de productos de calidad a buen precio.",
   },
   {
     nombre: "A Biancardi.",
-    texto:
-      "Muy lindas cortinas. Muy buena atencion.",
-    foto: "/fotos/maria.jpg",
+    texto: "Muy lindas cortinas. Muy buena atención.",
   },
   {
     nombre: "P Nauschuetz.",
-    texto:
-      "Buena atención. Solucionaron lo que necesitaba. Productos excelentes.",
-    foto: "/fotos/maria.jpg",
+    texto: "Buena atención. Solucionaron lo que necesitaba. Productos excelentes.",
   },
   {
     nombre: "H Hugartemendia",
     texto: "Excelente como siempre!! Muy buena calidad de productos 💯.",
-    foto: "/fotos/maria.jpg",
   },
   {
-    nombre: "H Wic",
-    texto: "Excelente atención y surtido, los mejores de la zona",
-    foto: "/fotos/maria.jpg",
+    nombre: "H Wic.",
+    texto: "Excelente atención y surtido, los mejores de la zona.",
   },
 ];
 
 const Testimonios = () => {
+  const reducir = useReducedMotion();
+
   return (
-    <section 
-      className="py-20 "
-      aria-labelledby="testimonios-title"
+    <section
       id="testimonios"
+      aria-labelledby="testimonios-titulo"
+      className="bg-linen py-24 md:py-32"
     >
-      <div className="max-w-7xl mx-auto px-4 text-center">
-        <h3 id="testimonios-title" className="text-4xl font-bold mb-12">
-          Testimonios de nuestros Clientes
-        </h3>
-        <Swiper
-          modules={[Autoplay, Pagination, Navigation]}
-          spaceBetween={30}
-          slidesPerView={1}
-          autoplay={{ delay: 3000, disableOnInteraction: false }}
-          pagination={{ clickable: true }}
-          navigation={true}
-          breakpoints={{
-            640: { slidesPerView: 1 },
-            768: { slidesPerView: 2 },
-            1024: { slidesPerView: 3 },
-          }}
-        >
-          {testimonios.map((t, i) => (
-            <SwiperSlide key={i}>
-              <motion.div
-                className="bg-white p-8 rounded-2xl shadow-lg flex flex-col items-center text-center"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 2 }}
-              >
-                {/* <img
-                  src={t.foto}
-                  alt={`Foto de ${t.nombre}`}
-                  className="w-20 h-20 rounded-full object-cover mb-4 border-4 border-blue-100 shadow"
-                /> */}
-                <div className="flex text-yellow-400 mb-2 justify-center">
-                  {[...Array(5)].map((_, index) => (
-                    <FaStar key={index} />
-                  ))}
-                </div>
-                <blockquote className="italic text-lg">“{t.texto}”</blockquote>
-                <cite className="mt-4 font-semibold not-italic text-blue-700">
-                  - {t.nombre}
-                </cite>
-              </motion.div>
-            </SwiperSlide>
-          ))}
-        </Swiper>
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <header className="max-w-2xl">
+          <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-taupe">
+            Testimonios
+          </p>
+          <h2
+            id="testimonios-titulo"
+            className="mt-4 font-display text-4xl font-light leading-tight tracking-tight text-ink md:text-5xl"
+          >
+            Lo que dicen nuestros clientes
+          </h2>
+        </header>
+
+        <div className="mt-12">
+          <Swiper
+            className="testimonios-swiper"
+            modules={[Autoplay, Pagination, Navigation]}
+            spaceBetween={24}
+            slidesPerView={1}
+            rewind
+            grabCursor
+            autoplay={
+              reducir
+                ? false
+                : { delay: 5000, disableOnInteraction: false, pauseOnMouseEnter: true }
+            }
+            pagination={{ clickable: true }}
+            navigation
+            breakpoints={{
+              768: { slidesPerView: 2 },
+              1024: { slidesPerView: 3 },
+            }}
+          >
+            {TESTIMONIOS.map((testimonio) => (
+              <SwiperSlide key={testimonio.nombre} className="pb-2">
+                <figure className="flex h-full flex-col justify-between gap-6 rounded-3xl border border-sand/70 bg-cream p-7 md:p-8">
+                  <div>
+                    <div
+                      className="flex gap-1 text-brand"
+                      role="img"
+                      aria-label="5 de 5 estrellas"
+                    >
+                      {Array.from({ length: 5 }).map((_, estrella) => (
+                        <FaStar key={estrella} size={14} aria-hidden="true" />
+                      ))}
+                    </div>
+                    <blockquote className="mt-5 font-display text-xl font-light leading-snug text-ink md:text-[1.4rem]">
+                      “{testimonio.texto}”
+                    </blockquote>
+                  </div>
+                  <figcaption className="text-xs font-medium uppercase tracking-[0.2em] text-taupe">
+                    {testimonio.nombre}
+                  </figcaption>
+                </figure>
+              </SwiperSlide>
+            ))}
+          </Swiper>
+        </div>
       </div>
     </section>
   );

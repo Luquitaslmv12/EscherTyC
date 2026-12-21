@@ -1,115 +1,129 @@
-import React from "react";
-import {
-  FaFacebookF,
-  FaInstagram,
-  FaWhatsapp,
-  FaEnvelope,
-  FaPhone,
-  FaMapMarkerAlt,
-} from "react-icons/fa";
+import { FaFacebookF, FaInstagram } from "react-icons/fa";
+import { CONTACTO } from "../lib/contacto";
 
-const Footer = () => {
-  const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-const whatsappLink = isMobile
-  ? "https://wa.me/543447413069?text=Hola,%20quiero%20más%20información"
-  : "https://web.whatsapp.com/send?phone=543447413069&text=Hola,%20quiero%20más%20información";
+const ENLACES = [
+  { id: "servicios", etiqueta: "Servicios" },
+  { id: "cortinas", etiqueta: "Cortinas" },
+  { id: "toldos", etiqueta: "Toldos" },
+  { id: "testimonios", etiqueta: "Testimonios" },
+  { id: "presupuesto", etiqueta: "Presupuesto" },
+  { id: "contacto", etiqueta: "Contacto" },
+];
 
-
-  return (
-    <footer className="bg-gray-900 text-white py-8 px-4">
-      <div className="max-w-6xl mx-auto flex flex-col items-center md:flex-row md:items-start justify-between space-y-8 md:space-y-0 md:space-x-8">
-        {/* Contacto - Izquierda */}
-        <div className="md:w-1/3 flex flex-col space-y-4 text-sm md:text-base text-center md:text-left">
-          <h3 className="text-lg font-semibold mb-8">Contacto</h3>
-          <div className="flex items-center justify-center md:justify-start space-x-2">
-            <FaEnvelope
-              className="text-blue-300"
-              size={18}
-              aria-hidden="true"
-            />
-            <a
-              className="hover:underline focus:underline focus:outline-none"
-            >
-              eschercortinasytoldos@gmail.com
-            </a>
-          </div>
-          <div className="flex items-center justify-center md:justify-start space-x-2">
-            <FaPhone className="text-gray-500" size={18} aria-hidden="true" />
-            <a
-              href="tel:+5403447422222"
-              className="hover:underline focus:underline focus:outline-none"
-            >
-              +54 03447-421309
-            </a>
-          </div>
-          <div className="flex items-center justify-center md:justify-start space-x-2">
-            <FaMapMarkerAlt
-              className="text-red-500"
-              size={18}
-              aria-hidden="true"
-            />
-            <span>Av. Pres. Juan Domingo Perón 137 - Colón, Entre Ríos</span>
-          </div>
-          <div className="flex items-center justify-center md:justify-start space-x-2">
-  <FaWhatsapp className="text-green-400" size={18} aria-hidden="true" />
-  <a
-    href={whatsappLink}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="hover:underline  focus:outline-none"
-  >
-    +54 3447413069
-  </a>
-</div>
-        </div>
-
-        {/* Ubicación - Centro */}
-        <div className="md:w-1/3 flex flex-col items-center text-center">
-          <h3 className="mb-2 text-lg font-semibold">Nuestra Ubicación</h3>
-          <div className="w-full aspect-w-16 aspect-h-9 rounded overflow-hidden shadow-lg max-w-md">
-            <iframe
-              title="Ubicación Escher Cortinas y Toldos"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3375.319950582183!2d-58.1471717234807!3d-32.22255053568686!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95ae331ca7c9409d%3A0x4dde6c04620d5de7!2sEscher%20-%20Cortinas%20y%20Toldos!5e0!3m2!1ses!2sar!4v1748286969270!5m2!1ses!2sar"
-              width="100%"
-              height="250"
-              style={{ border: 0 }}
-              allowFullScreen=""
+const Footer = () => (
+  <footer className="bg-ink-deep text-cream/60">
+    <div className="mx-auto max-w-6xl px-5 py-12 md:px-8">
+      <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
+        <div>
+          <a
+            href="#inicio"
+            className="inline-flex items-center gap-3"
+            aria-label="Escher Cortinas y Toldos — Inicio"
+          >
+            <img
+              src="/Logo.png"
+              alt=""
+              width="204"
+              height="214"
               loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
+              className="h-10 w-auto"
             />
-          </div>
-        </div>
-
-        {/* Redes Sociales - Derecha */}
-        <div className="md:w-1/3 flex flex-col items-center md:items-center space-y-4 text-center md:text-center">
-          <h3 className="text-lg font-semibold mb-6">Redes Sociales</h3>
-          <div className="flex space-x-6 mb-30">
-            <a
-              href="https://facebook.com/EscherCortinasyToldos"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Facebook"
-              className="text-blue-500 hover:text-blue-600 transition-colors duration-300"
-            >
-              <FaFacebookF size={28} />
-            </a>
-            <a
-              href="https://www.instagram.com/escher_cortinas_y_toldos"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-              className="text-pink-500 hover:text-pink-800 transition-colors duration-300"
-            >
-              <FaInstagram size={28} />
-            </a>
-          </div>
-          <p className="mt-4 text-xs md:text-sm text-gray-400">
-            &copy; 2025 Escher Cortinas y Toldos. Todos los derechos reservados.
+            <span className="flex flex-col leading-none">
+              <span className="text-base font-semibold tracking-[0.32em] text-cream">
+                ESCHER
+              </span>
+              <span className="mt-1.5 text-[10px] font-medium uppercase tracking-[0.28em] text-cream/55">
+                Cortinas &amp; Toldos
+              </span>
+            </span>
+          </a>
+          <p className="mt-5 max-w-xs text-sm leading-relaxed">
+            Cortinas y toldos a medida en Colón, Entre Ríos.
           </p>
         </div>
+
+        <nav
+          aria-label="Enlaces del pie"
+          className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm sm:grid-cols-3"
+        >
+          {ENLACES.map(({ id, etiqueta }) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              className="transition-colors duration-300 hover:text-cream"
+            >
+              {etiqueta}
+            </a>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-4">
+          <a
+            href={CONTACTO.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook de Escher Cortinas y Toldos"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-cream/15 text-cream/75 transition-colors duration-300 hover:border-cream/50 hover:text-cream"
+          >
+            <FaFacebookF size={15} aria-hidden="true" />
+          </a>
+          <a
+            href={CONTACTO.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram de Escher Cortinas y Toldos"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-cream/15 text-cream/75 transition-colors duration-300 hover:border-cream/50 hover:text-cream"
+          >
+            <FaInstagram size={17} aria-hidden="true" />
+          </a>
+        </div>
       </div>
-    </footer>
-  );
-};
+
+      <div className="mt-12 flex flex-col gap-2 border-t border-cream/10 pt-6 text-xs sm:flex-row sm:items-center sm:justify-between">
+        <p>
+          © {new Date().getFullYear()} Escher Cortinas y Toldos. Todos los
+          derechos reservados.
+        </p>
+        <p>
+          <a
+            href={CONTACTO.telefono.href}
+            className="transition-colors duration-300 hover:text-cream"
+          >
+            {CONTACTO.telefono.etiqueta}
+          </a>{" "}
+          ·{" "}
+          <a
+            href={`mailto:${CONTACTO.email}`}
+            className="transition-colors duration-300 hover:text-cream"
+          >
+            {CONTACTO.email}
+          </a>
+        </p>
+      </div>
+
+      <div className="mt-4 flex flex-col gap-1 border-t border-cream/10 pt-4 text-[11px] text-cream/40 sm:flex-row sm:items-center sm:justify-between">
+        <p>
+          Desarrollo web por{" "}
+          <a
+            href="https://lucas-viollaz.netlify.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-cream/60 underline decoration-cream/20 underline-offset-2 transition-colors duration-300 hover:text-cream hover:decoration-cream/50"
+          >
+            Lucas Viollaz
+          </a>
+        </p>
+        <a
+          href="https://lucas-viollaz.netlify.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="transition-colors duration-300 hover:text-cream"
+        >
+          Ver portfolio →
+        </a>
+      </div>
+    </div>
+  </footer>
+);
 
 export default Footer;

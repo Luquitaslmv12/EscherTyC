@@ -1,198 +1,153 @@
-import { useRef, useState, useEffect } from "react";
-import emailjs from "emailjs-com";
-import { motion } from "framer-motion";
-import { Mail, User, MessageSquare } from "lucide-react";
+import { motion as Motion } from "framer-motion";
+import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
+import { FaFacebookF, FaInstagram, FaWhatsapp } from "react-icons/fa";
+import { CONTACTO, linkWhatsApp } from "../lib/contacto";
+import { useAparicion } from "../lib/motion";
 
-export default function ContactForm() {
-  const form = useRef();
-  const [sent, setSent] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
+const enlaceContacto =
+  "inline-flex items-center gap-2 text-cream/85 underline-offset-4 transition-colors duration-300 hover:text-cream hover:underline";
 
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-
-
-  const sendEmail = (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setError(null);
-
-    emailjs
-      .sendForm(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-        form.current,
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
-      )
-      .then(
-        () => {
-          setSent(true);
-          setLoading(false);
-          setName("");
-          setEmail("");
-          setMessage("");
-          form.current.reset();
-        },
-        (error) => {
-          console.error(error.text);
-          setError("Ocurrió un error al enviar el mensaje. Intenta nuevamente.");
-          setLoading(false);
-        }
-      );
-  };
-
-  useEffect(() => {
-    if (sent) {
-      const timer = setTimeout(() => setSent(false), 5000);
-      return () => clearTimeout(timer);
-    }
-  }, [sent]);
-
-  const labelVariants = {
-    active: {
-      top: -10,
-      left: 44,
-      fontSize: "0.75rem",
-      color: "#3B82F6",
-    },
-    inactive: {
-      top: 12,
-      left: 44,
-      fontSize: "1rem",
-      color: "#9CA3AF",
-    },
-  };
+const Contacto = () => {
+  const aparicion = useAparicion();
+  const mensaje = "Hola, quiero más información";
 
   return (
-    <section id="contacto" className="py-20 relative">
-      <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="
-          max-w-2xl mx-auto p-6
-          bg-gradient-to-br from-gray-50 to-white
-          rounded-2xl
-          shadow-lg
-          transition-shadow transform duration-300
-          hover:shadow-2xl my-10
-        "
-      >
-        <h2 className="text-3xl font-bold text-center mb-6 text-gray-800">
-          Contacto
-        </h2>
+    <section
+      id="contacto"
+      aria-labelledby="contacto-titulo"
+      className="bg-ink py-24 text-cream md:py-32"
+    >
+      <div className="mx-auto grid max-w-6xl gap-14 px-5 md:px-8 lg:grid-cols-2 lg:items-center">
+        <Motion.div {...aparicion}>
+          <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-sand">
+            Contacto
+          </p>
+          <h2
+            id="contacto-titulo"
+            className="mt-4 font-display text-4xl font-light leading-tight tracking-tight md:text-5xl"
+          >
+            Visitanos en Colón
+          </h2>
+          <p className="mt-5 max-w-md text-base leading-relaxed text-cream/70">
+            Escribinos por WhatsApp, llamanos o acercate al local para
+            asesorarte sobre cortinas y toldos a medida.
+          </p>
 
-        <form ref={form} onSubmit={sendEmail} className="space-y-6">
-          {/* Nombre */}
-          <div className="relative">
-            <motion.label
-              htmlFor="from_name"
-              animate={name ? "active" : "inactive"}
-              variants={labelVariants}
-              transition={{ duration: 0.2 }}
-              className="absolute bg-gray-50 px-1 pointer-events-none z-10"
-            >
-              Nombre
-            </motion.label>
-            <div className="flex items-center gap-2 border border-gray-300 rounded-xl px-4 py-3 focus-within:ring-2 focus-within:ring-blue-500">
-              <User className="text-gray-500 w-5 h-5" />
-              <input
-                type="text"
-                id="from_name"
-                name="from_name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-                className="flex-1 outline-none bg-transparent text-base pl-1"
+          <ul className="mt-10 space-y-4 text-sm md:text-base">
+            <li className="flex items-start gap-3">
+              <MapPin
+                size={18}
+                aria-hidden="true"
+                className="mt-1 shrink-0 text-sand"
               />
-            </div>
+              <a
+                href={CONTACTO.mapaEnlace}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={enlaceContacto}
+              >
+                {CONTACTO.direccion}
+              </a>
+            </li>
+            <li className="flex items-center gap-3">
+              <FaWhatsapp
+                size={18}
+                aria-hidden="true"
+                className="shrink-0 text-sand"
+              />
+              <a
+                href={linkWhatsApp(mensaje)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={enlaceContacto}
+              >
+                {CONTACTO.whatsapp.etiqueta}
+              </a>
+            </li>
+            <li className="flex items-center gap-3">
+              <Phone
+                size={18}
+                aria-hidden="true"
+                className="shrink-0 text-sand"
+              />
+              <a href={CONTACTO.telefono.href} className={enlaceContacto}>
+                {CONTACTO.telefono.etiqueta}
+              </a>
+            </li>
+            <li className="flex items-center gap-3">
+              <Mail
+                size={18}
+                aria-hidden="true"
+                className="shrink-0 text-sand"
+              />
+              <a href={`mailto:${CONTACTO.email}`} className={enlaceContacto}>
+                {CONTACTO.email}
+              </a>
+            </li>
+          </ul>
+
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <a
+              href={linkWhatsApp(mensaje)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-cream px-7 py-3.5 text-sm font-medium text-ink transition-colors duration-300 hover:bg-sand"
+            >
+              <FaWhatsapp size={18} aria-hidden="true" />
+              Escribinos por WhatsApp
+            </a>
+            <a
+              href="#presupuesto"
+              className="group inline-flex items-center justify-center gap-2 rounded-full border border-cream/25 px-7 py-3.5 text-sm font-medium text-cream transition-colors duration-300 hover:border-cream/60"
+            >
+              Solicitar presupuesto
+              <ArrowRight
+                size={16}
+                aria-hidden="true"
+                className="transition-transform duration-300 group-hover:translate-x-1"
+              />
+            </a>
           </div>
 
-          {/* Correo Electrónico */}
-          <div className="relative">
-            <motion.label
-              htmlFor="reply_to"
-              animate={email ? "active" : "inactive"}
-              variants={labelVariants}
-              transition={{ duration: 0.2 }}
-              className="absolute bg-gray-50 px-1 pointer-events-none z-10"
+          <div className="mt-10 flex items-center gap-4">
+            <a
+              href={CONTACTO.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook de Escher Cortinas y Toldos"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-cream/15 text-cream/75 transition-colors duration-300 hover:border-cream/50 hover:text-cream"
             >
-              Correo Electrónico
-            </motion.label>
-            <div className="flex items-center gap-2 border border-gray-300 rounded-xl px-4 py-3 focus-within:ring-2 focus-within:ring-blue-500">
-              <Mail className="text-gray-500 w-5 h-5" />
-              <input
-                type="email"
-                id="reply_to"
-                name="reply_to"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                className="flex-1 outline-none bg-transparent text-base pl-1"
-              />
-            </div>
+              <FaFacebookF size={15} aria-hidden="true" />
+            </a>
+            <a
+              href={CONTACTO.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram de Escher Cortinas y Toldos"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-cream/15 text-cream/75 transition-colors duration-300 hover:border-cream/50 hover:text-cream"
+            >
+              <FaInstagram size={17} aria-hidden="true" />
+            </a>
           </div>
+        </Motion.div>
 
-          {/* Mensaje */}
-          <div className="relative">
-            <motion.label
-              htmlFor="message"
-              animate={message ? "active" : "inactive"}
-              variants={labelVariants}
-              transition={{ duration: 0.2 }}
-              className="absolute bg-gray-50 px-1 pointer-events-none z-10"
-            >
-              Mensaje
-            </motion.label>
-            <div className="flex items-start gap-2 border border-gray-300 rounded-xl px-4 py-3 focus-within:ring-2 focus-within:ring-blue-500">
-              <MessageSquare className="text-gray-500 w-5 h-5 mt-1" />
-              <textarea
-                id="message"
-                name="message"
-                rows="4"
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                required
-                className="flex-1 outline-none bg-transparent resize-none text-base pl-1"
-              />
-            </div>
+        <Motion.div {...aparicion} className="w-full lg:justify-self-end">
+          <div className="overflow-hidden rounded-3xl border border-cream/10 shadow-editorial">
+            <iframe
+              title="Ubicación de Escher Cortinas y Toldos en Colón, Entre Ríos"
+              src={CONTACTO.mapa}
+              width="100%"
+              height="460"
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="no-referrer-when-downgrade"
+              className="block h-[320px] w-full border-0 md:h-[460px]"
+            />
           </div>
-
-          {/* Botón Enviar */}
-          <motion.div whileHover={{ scale: 1.05 }} className="flex justify-center">
-            <button
-              type="submit"
-              disabled={loading || sent}
-              className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-2 rounded-xl transition duration-200 disabled:opacity-60"
-            >
-              {loading ? "Enviando..." : "Enviar"}
-            </button>
-          </motion.div>
-
-          {/* Mensajes de estado */}
-          {sent && (
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="text-green-600 text-center font-medium mt-4"
-            >
-              ¡Mensaje enviado con éxito!
-            </motion.p>
-          )}
-
-          {error && (
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="text-red-600 text-center font-medium mt-4"
-            >
-              {error}
-            </motion.p>
-          )}
-        </form>
-      </motion.div>
+        </Motion.div>
+      </div>
     </section>
   );
-}
+};
+
+export default Contacto;

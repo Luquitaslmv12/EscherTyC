@@ -8,21 +8,31 @@ import Footer from './components/Footer';
 import Testimonios from './components/Testimonios';
 import Presupuesto from './components/Presupuesto';
 import ProyectosToldos from './components/ProyectosToldos';
+import CookieConsent from './components/Cookies';
+import WhatsAppButton from './components/WhatsAppButton';
 
 const App = () => {
   return (
-    <div>
+    <div className="min-h-screen bg-cream font-sans text-ink antialiased">
+      <a
+        href="#contenido"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:text-cream"
+      >
+        Saltar al contenido
+      </a>
       <Navbar />
-      <Banner />
-      <div className="bg-gradient-to-t from-sky-50 via-sky-600 to-sky-50 text-gray-800">
-      <Servicios />
-      <Proyectos />
-      <ProyectosToldos />
-      <Testimonios />
-      {/* <Contacto /> */}
-      <Presupuesto/>
+      <CookieConsent />
+      <main id="contenido">
+        <Banner />
+        <Servicios />
+        <Proyectos />
+        <ProyectosToldos />
+        <Testimonios />
+        <Presupuesto />
+        <Contacto />
+      </main>
       <Footer />
-    </div>
+      <WhatsAppButton />
     </div>
   );
 };
